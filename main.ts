@@ -19,4 +19,8 @@ if (length < 1 || length > 200 || LINE.trim().length === 0) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync(OUTPUT_FILE, LINE, "utf8");
-console.log(`Wrote ${length} characters to ${OUTPUT_FILE}`);
+// Bytes matter too: the leaderboard's Size column shows them, and an exact
+// rate tie breaks toward the smaller text.
+console.log(
+  `Wrote ${length} characters (${Buffer.byteLength(LINE, "utf8")} bytes) to ${OUTPUT_FILE}`,
+);
